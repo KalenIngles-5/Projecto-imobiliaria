@@ -1,9 +1,4 @@
- /* =========================================================
-   E.S Imobiliária, scripts
-   Cada bloco roda isolado: se um falhar, os outros continuam
-   e o erro aparece no console com o nome do bloco.
-   ========================================================= */
-
+ /* E.S Imobiliária, scripts. Cada bloco roda isolado: se um falhar, os outros continuam. */
 (() => {
   'use strict';
 
@@ -11,112 +6,63 @@
   const STORAGE_FAVORITOS = 'es-favoritos';
   const MAX_COMPARAR = 2;
 
-  /*
-    Dados dos imóveis.
-    - Os três primeiros vêm das publicações do Instagram (@e.simobiliaria).
-    - Os demais são exemplos (ilustrativo: true). Para retirar do site,
-      apague o item ou troque ilustrativo para false quando for real.
-    - As imagens casa-1 a casa-6 precisam estar na pasta img/.
-    - valor: número em KZ, usado na ordenação e no simulador.
-  */
+  /* Dados dos imóveis. ilustrativo: true = exemplo. valor em KZ (ordenação e simulador). */
   const IMOVEIS = [
     {
-      id: 'duplex-oassis',
-      finalidade: 'venda',
-      tipologia: 'T4+1',
-      zona: 'Kilamba',
-      titulo: 'Vivenda T4+1 Duplex',
-      local: 'Condomínio Oassis, Kilamba Village, Luanda',
-      valor: 182000000,
-      precoTexto: '182.000.000 KZ',
-      nota: 'Pronta a habitar',
-      img: 'img/casa-1.jpeg',
-      alt: 'Vivenda duplex moderna com varanda de vidro e revestimento em madeira',
+      id: 'duplex-oassis', finalidade: 'venda', tipologia: 'T4+1', zona: 'Kilamba',
+      titulo: 'Vivenda T4+1 Duplex', local: 'Condomínio Oassis, Kilamba Village, Luanda',
+      valor: 182000000, precoTexto: '182.000.000 KZ', nota: 'Pronta a habitar',
+      img: 'img/casa-1.jpeg', alt: 'Vivenda duplex moderna com varanda de vidro e revestimento em madeira',
       specs: ['4+1 quartos', '4 suítes', '300 m²', '1 WC de apoio'],
       descricao: 'Uma excelente oportunidade para adquirir um imóvel de tipologia familiar numa das zonas residenciais mais procuradas de Luanda. Zona tranquila, segura e ideal para viver com conforto.',
       itens: ['Sala ampla', 'Cozinha', '1 WC de apoio', '4+1 quartos, sendo 4 suítes', '300 m² de área'],
       ilustrativo: false
     },
     {
-      id: 't2-jardim-rosas',
-      finalidade: 'arrendamento',
-      tipologia: 'T2',
-      zona: 'Jardin de Rosas',
-      titulo: 'Apartamento T2 para arrendamento',
-      local: 'Condomínio Jardin de Rosas, Fase 1, Luanda',
-      valor: 650000000,
-      precoTexto: '650.000.000 KZ',
-      nota: 'Negociável',
-      img: 'img/casa-2.jpeg',
-      alt: 'Fachada amarela de condomínio com estacionamento e árvores',
+      id: 't2-jardim-rosas', finalidade: 'arrendamento', tipologia: 'T2', zona: 'Jardin de Rosas',
+      titulo: 'Apartamento T2 para arrendamento', local: 'Condomínio Jardin de Rosas, Fase 1, Luanda',
+      valor: 650000000, precoTexto: '650.000.000 KZ', nota: 'Negociável',
+      img: 'img/casa-2.jpeg', alt: 'Fachada amarela de condomínio com estacionamento e árvores',
       specs: ['2 quartos', '1 suíte', 'Cozinha equipada', 'Segurança 24h'],
       descricao: 'Apartamento com dois quartos, sendo uma suíte, num condomínio com segurança 24 horas e estacionamento.',
       itens: ['2 quartos, sendo 1 suíte', 'Sala', 'Cozinha equipada', 'Dispensa', 'WC de apoio', 'Segurança 24h', 'Lugares de estacionamento'],
       ilustrativo: false
     },
     {
-      id: 'comercial-kilamba',
-      finalidade: 'arrendamento',
-      tipologia: 'Comercial',
-      zona: 'Kilamba',
-      titulo: 'Espaço comercial e de lazer',
-      local: 'Kilamba, 500 m depois da clínica Aurora',
-      valor: 1000000,
-      precoTexto: 'A partir de 1.000.000 KZ',
-      nota: 'Consulte condições',
-      img: 'img/casa-3.jpeg',
-      alt: 'Espaço com piscina, espreguiçadeiras de madeira e relvado sintético',
+      id: 'comercial-kilamba', finalidade: 'arrendamento', tipologia: 'Comercial', zona: 'Kilamba',
+      titulo: 'Espaço comercial e de lazer', local: 'Kilamba, 500 m depois da clínica Aurora',
+      valor: 1000000, precoTexto: 'A partir de 1.000.000 KZ', nota: 'Consulte condições',
+      img: 'img/casa-3.jpeg', alt: 'Espaço com piscina, espreguiçadeiras de madeira e relvado sintético',
       specs: ['3 lojas', '2 bares', '4 WC', '1 piscina', '3 quartos suítes'],
       descricao: 'Oportunidade para arrendamento de espaço comercial com piscina, ideal para negócios de lazer e diversão para toda a família.',
       itens: ['3 lojas', '2 bares', '4 WC', '1 piscina', '3 quartos suítes'],
       ilustrativo: false
     },
     {
-      id: 'moradia-t3-piscina',
-      finalidade: 'venda',
-      tipologia: 'T3',
-      zona: 'Talatona',
-      titulo: 'Moradia T3 com piscina',
-      local: 'Talatona, Luanda',
-      valor: 240000000,
-      precoTexto: '240.000.000 KZ',
-      nota: 'Exemplo ilustrativo',
-      img: 'img/casa-4.jpeg',
-      alt: 'Moradia branca de telhado de barro com piscina e pérgola de madeira',
+      id: 'moradia-t3-piscina', finalidade: 'venda', tipologia: 'T3', zona: 'Talatona',
+      titulo: 'Moradia T3 com piscina', local: 'Talatona, Luanda',
+      valor: 240000000, precoTexto: '240.000.000 KZ', nota: 'Exemplo ilustrativo',
+      img: 'img/casa-4.jpeg', alt: 'Moradia branca de telhado de barro com piscina e pérgola de madeira',
       specs: ['3 quartos', '2 WC', 'Piscina', 'Pérgola'],
       descricao: 'Moradia térrea com área de piscina, pérgola coberta e jardim, pensada para o lazer em família.',
       itens: ['3 quartos', 'Sala e cozinha integradas', '2 WC', 'Piscina', 'Área de lazer coberta'],
       ilustrativo: true
     },
     {
-      id: 'apartamento-t3-mobilado',
-      finalidade: 'arrendamento',
-      tipologia: 'T3',
-      zona: 'Outras zonas',
-      titulo: 'Apartamento T3 mobilado',
-      local: 'Luanda',
-      valor: 380000,
-      precoTexto: '380.000 KZ / mês',
-      nota: 'Exemplo ilustrativo',
-      img: 'img/casa-5.png',
-      alt: 'Sala de estar com sofá de couro escuro e piso claro',
+      id: 'apartamento-t3-mobilado', finalidade: 'arrendamento', tipologia: 'T3', zona: 'Outras zonas',
+      titulo: 'Apartamento T3 mobilado', local: 'Luanda',
+      valor: 380000, precoTexto: '380.000 KZ / mês', nota: 'Exemplo ilustrativo',
+      img: 'img/casa-5.png', alt: 'Sala de estar com sofá de couro escuro e piso claro',
       specs: ['3 quartos', 'Mobilado', '2 WC', 'Cozinha equipada'],
       descricao: 'Apartamento mobilado, pronto para morar, com sala ampla e cozinha equipada.',
       itens: ['3 quartos', 'Sala ampla com sofá em couro', 'Cozinha equipada', '2 WC', 'Mobilado'],
       ilustrativo: true
     },
     {
-      id: 'moradia-t4-kilamba',
-      finalidade: 'venda',
-      tipologia: 'T4',
-      zona: 'Kilamba',
-      titulo: 'Moradia T4 com jardim',
-      local: 'Kilamba, Luanda',
-      valor: 210000000,
-      precoTexto: '210.000.000 KZ',
-      nota: 'Exemplo ilustrativo',
-      img: 'img/casa-6.png',
-      alt: 'Moradia com fachada moderna e jardim',
+      id: 'moradia-t4-kilamba', finalidade: 'venda', tipologia: 'T4', zona: 'Kilamba',
+      titulo: 'Moradia T4 com jardim', local: 'Kilamba, Luanda',
+      valor: 210000000, precoTexto: '210.000.000 KZ', nota: 'Exemplo ilustrativo',
+      img: 'img/casa-6.png', alt: 'Moradia com fachada moderna e jardim',
       specs: ['4 quartos', '3 WC', 'Jardim', 'Garagem'],
       descricao: 'Moradia de quatro quartos com jardim e garagem, em zona residencial tranquila.',
       itens: ['4 quartos', 'Sala e cozinha', '3 WC', 'Jardim', 'Garagem'],
@@ -144,11 +90,7 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[c]));
 
-  const normalizar = (t) => String(t)
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .trim();
+  const normalizar = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
   const waLink = (mensagem) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
   const rotuloFinalidade = (f) => (f === 'venda' ? 'Venda' : 'Arrendamento');
@@ -160,16 +102,10 @@
     return agora.toISOString().slice(0, 10);
   };
 
-  /** Executa um bloco isolado: se falhar, registra no console e segue. */
   function seguro(nome, fn) {
-    try {
-      fn();
-    } catch (erro) {
-      console.error(`[E.S Imobiliária] Falha em "${nome}":`, erro);
-    }
+    try { fn(); } catch (erro) { console.error(`[E.S Imobiliária] Falha em "${nome}":`, erro); }
   }
 
-  /** Define --i nos filhos de um contêiner, para entrarem um a um. */
   function escalonar(container) {
     if (!container) return;
     Array.from(container.children).forEach((el, i) => el.style.setProperty('--i', String(i)));
@@ -195,23 +131,17 @@
   }
 
   function salvarFavoritos() {
-    try {
-      localStorage.setItem(STORAGE_FAVORITOS, JSON.stringify([...favoritos]));
-    } catch (erro) {
-      /* armazenamento indisponível: o site segue sem persistir */
-    }
+    try { localStorage.setItem(STORAGE_FAVORITOS, JSON.stringify([...favoritos])); } catch (erro) { /* sem armazenamento */ }
   }
 
   const comparar = new Set();
 
   /* ---------- Texto letra por letra ---------- */
-  /** Quebra o texto em palavras e letras, para animar uma a uma. */
   function splitEl(el) {
     const texto = el.textContent.trim();
     el.setAttribute('aria-label', texto);
     el.textContent = '';
     let idx = 0;
-
     texto.split(/(\s+)/).forEach((parte) => {
       if (/^\s+$/.test(parte)) {
         el.appendChild(document.createTextNode(' '));
@@ -233,14 +163,12 @@
     el.dataset.split = 'ok';
   }
 
-  /** Reinicia a animação letra por letra de um elemento. */
   function tocarSplit(el) {
     el.classList.remove('is-play');
     void el.offsetWidth;
     el.classList.add('is-play');
   }
 
-  /** Escreve o texto como máquina de escrever. */
   function digitar(el, texto) {
     clearTimeout(el._timer);
     el.classList.add('typed');
@@ -255,16 +183,12 @@
     const passo = () => {
       i += 1;
       el.textContent = texto.slice(0, i);
-      if (i < texto.length) {
-        el._timer = setTimeout(passo, 34);
-      } else {
-        el.classList.add('is-done');
-      }
+      if (i < texto.length) el._timer = setTimeout(passo, 34);
+      else el.classList.add('is-done');
     };
     passo();
   }
 
-  /** Anima um número até o novo valor, sem saltos. */
   function animarNumero(el, alvo, formatar) {
     cancelAnimationFrame(el._raf);
     const de = Number(el.dataset.val) || 0;
@@ -294,17 +218,15 @@
     }, true);
   }
 
-  /* ---------- Efeitos do cursor e botões magnéticos ---------- */
+  /* ---------- Cursor e botões magnéticos ---------- */
   function initCursor() {
     if (reduceMotion || !finePointer) return;
     const glow = $('[data-glow]');
     if (!glow) return;
-
     document.addEventListener('pointermove', (e) => {
       glow.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
       glow.classList.add('is-on');
     }, { passive: true });
-
     document.documentElement.addEventListener('pointerleave', () => glow.classList.remove('is-on'));
   }
 
@@ -365,12 +287,10 @@
   function initNav() {
     const botao = $('[data-nav-toggle]');
     const nav = $('[data-nav]');
-
     botao.addEventListener('click', () => {
       const aberto = nav.classList.toggle('is-open');
       botao.setAttribute('aria-expanded', String(aberto));
     });
-
     $$('a', nav).forEach((link) => {
       link.addEventListener('click', () => {
         nav.classList.remove('is-open');
@@ -383,7 +303,6 @@
     if (!('IntersectionObserver' in window)) return;
     const links = $$('[data-nav] a[href^="#"]');
     const secoes = links.map((a) => $(a.getAttribute('href'))).filter(Boolean);
-
     const obs = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
@@ -392,11 +311,10 @@
         });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-
     secoes.forEach((s) => obs.observe(s));
   }
 
-  /* ---------- Hero: slides com letras, legenda digitada e paralaxe ---------- */
+  /* ---------- Hero ---------- */
   function initHero() {
     const hero = $('[data-hero]');
     const slides = $$('[data-slide]', hero);
@@ -471,7 +389,7 @@
     ir(0);
   }
 
-  /* ---------- Faixa em movimento: acelera com a rolagem ---------- */
+  /* ---------- Faixa em movimento ---------- */
   function initMarquee() {
     const faixa = $('[data-marquee]');
     const track = $('[data-marquee-track]');
@@ -516,7 +434,7 @@
     requestAnimationFrame(frame);
   }
 
-  /* ---------- Revelação ao rolar (com letras nos títulos) ---------- */
+  /* ---------- Revelação ao rolar ---------- */
   let revealObserver = null;
 
   function observarRevelacao(raiz = document) {
@@ -549,12 +467,12 @@
         else el.classList.add('is-visible');
         revealObserver.unobserve(el);
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+    }, { threshold: 0.01, rootMargin: '0px 0px -40px 0px' });
 
     observarRevelacao(document);
   }
 
-  /* ---------- Catálogo: estado, filtros e cards ---------- */
+  /* ---------- Catálogo ---------- */
   const estado = { modo: 'todos', tipologia: 'todas', busca: '', ordenar: 'relevancia' };
 
   function visivel(im) {
@@ -563,7 +481,6 @@
     }
     if (estado.modo === 'favoritos' && !favoritos.has(im.id)) return false;
     if (estado.tipologia !== 'todas' && im.tipologia !== estado.tipologia) return false;
-
     if (estado.busca) {
       const texto = normalizar(`${im.titulo} ${im.local} ${im.zona} ${im.tipologia}`);
       const termos = normalizar(estado.busca).split(/\s+/).filter(Boolean);
@@ -737,7 +654,7 @@
     renderGrid();
   }
 
-  /* ---------- Barra e modal de comparação ---------- */
+  /* ---------- Comparação ---------- */
   function atualizarBarraComparacao() {
     const barra = $('[data-compare-bar]');
     const texto = $('[data-compare-text]');
@@ -840,7 +757,6 @@
 
   function initModal() {
     const dialog = $('[data-modal]');
-
     $('[data-modal-close]').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', (e) => {
       if (e.target === dialog) dialog.close();
@@ -851,7 +767,7 @@
     });
   }
 
-  /* ---------- Zonas de Luanda, com indicador deslizante ---------- */
+  /* ---------- Zonas ---------- */
   function initZonas() {
     const lista = $('[data-zonas-tabs]');
     const tabs = $$('.zona-tab', lista);
@@ -937,7 +853,7 @@
     mostrar('Kilamba');
   }
 
-  /* ---------- Simulador de financiamento, com números animados ---------- */
+  /* ---------- Simulador ---------- */
   function initSimulador() {
     const select = $('[data-sim-imovel]');
     const rangeValor = $('[data-sim-valor-range]');
@@ -1027,7 +943,7 @@
     definirValor(primeiro ? primeiro.valor : 182000000);
   }
 
-  /* ---------- Serviços expansíveis ---------- */
+  /* ---------- Serviços ---------- */
   function initServicos() {
     $$('[data-servico-toggle]').forEach((botao) => {
       botao.textContent = TEXTO_SERVICO_FECHADO;
@@ -1041,10 +957,9 @@
     });
   }
 
-  /* ---------- Pilares com inclinação 3D (só com mouse) ---------- */
+  /* ---------- Pilares com inclinação 3D ---------- */
   function initTilt() {
     if (reduceMotion || !finePointer) return;
-
     $$('[data-tilt]').forEach((el) => {
       el.addEventListener('pointermove', (e) => {
         const r = el.getBoundingClientRect();
@@ -1052,13 +967,11 @@
         const y = (e.clientY - r.top) / r.height - 0.5;
         el.style.transform = `perspective(800px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 9).toFixed(2)}deg)`;
       });
-      el.addEventListener('pointerleave', () => {
-        el.style.transform = '';
-      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
     });
   }
 
-  /* ---------- Processo em abas, com linha que cresce ---------- */
+  /* ---------- Processo ---------- */
   function initProcesso() {
     const wrap = $('[data-steps]');
     const abas = $$('[data-step]', wrap);
@@ -1105,14 +1018,12 @@
     campo.addEventListener('input', () => {
       const termo = normalizar(campo.value);
       let encontrados = 0;
-
       itens.forEach((item) => {
         const texto = normalizar(item.textContent);
         const mostra = !termo || termo.split(/\s+/).every((t) => texto.includes(t));
         item.hidden = !mostra;
         if (mostra) encontrados += 1;
       });
-
       vazio.hidden = encontrados > 0;
     });
   }
@@ -1132,7 +1043,7 @@
     });
   }
 
-  /* ---------- Formulário de contato e visita ---------- */
+  /* ---------- Formulário ---------- */
   function formatarTelefone(valor) {
     const d = valor.replace(/\D/g, '').slice(0, 9);
     return [d.slice(0, 3), d.slice(3, 6), d.slice(6, 9)].filter(Boolean).join(' ');
