@@ -1700,3 +1700,264 @@ input[type="range"] {
   .pilar { transform: none !important; }
   .marquee-track { transform: none !important; }
 }
+
+/* =========================================================
+   HERO, MOBILE FIRST
+   Base (celular): texto e botões em fundo claro, foto em cartão
+   arredondado logo abaixo, controles embaixo da foto.
+   Tela a partir de 768px: volta ao visual com foto em tela cheia.
+   ========================================================= */
+
+.site-header { background: var(--carvao); }
+
+.hero { background: var(--branco); }
+
+.hero-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  height: auto;
+  overflow: visible;
+  color: var(--texto);
+  padding-top: 84px;
+  padding-bottom: 4px;
+}
+
+.slide {
+  grid-area: 1 / 1;
+  position: relative;
+  inset: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.slide::after { display: none; }
+
+.slide-content {
+  position: relative;
+  z-index: 1;
+  order: 0;
+  height: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0 16px 24px;
+  justify-content: flex-start;
+}
+
+.slide-content h1 {
+  max-width: none;
+  margin-bottom: 12px;
+  font-size: clamp(1.9rem, 8vw, 2.4rem);
+  color: var(--carvao);
+}
+
+.slide .kicker { color: var(--red); }
+
+.slide .lead {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+
+.slide .cta-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.slide .cta-row .btn {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 12px;
+  font-size: 0.92rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.slide .btn-ghost {
+  background: transparent;
+  border-color: var(--red);
+  color: var(--red);
+}
+.slide .btn-ghost:hover:not(:disabled) {
+  background: var(--red);
+  color: #fff;
+}
+
+.slide-media {
+  position: relative;
+  inset: auto;
+  order: 1;
+  margin: 0 16px;
+  aspect-ratio: 4 / 5;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 24px 40px rgba(181, 31, 43, 0.18);
+  transform: none;
+}
+
+.slide-img { object-position: 60% 35%; }
+
+.hero-controls {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  z-index: 3;
+  max-width: none;
+  margin: 18px 16px 0;
+  padding: 0;
+  justify-content: center;
+  gap: 12px;
+}
+
+.arrow {
+  border-color: rgba(32, 33, 36, 0.25);
+  background: #fff;
+  color: var(--carvao);
+}
+.arrow:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+.dot { background: rgba(32, 33, 36, 0.25); }
+.dot.is-active { background: var(--red); }
+
+.hero-progress {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  margin: 14px 16px 0;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(32, 33, 36, 0.12);
+  overflow: hidden;
+}
+.hero-progress span { background: var(--red); }
+
+.hero-rolar { display: none; }
+
+/* ---------- A partir de 768px: foto em tela cheia ---------- */
+@media (min-width: 768px) {
+  .site-header { background: transparent; }
+  .site-header.is-scrolled { background: rgba(32, 33, 36, 0.96); }
+
+  .hero { background: var(--carvao); }
+
+  .hero-stage {
+    display: block;
+    height: clamp(600px, 90vh, 800px);
+    overflow: hidden;
+    color: #fff;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+
+  .slide::after { display: block; }
+
+  .slide-media {
+    position: absolute;
+    inset: -6% 0;
+    margin: 0;
+    aspect-ratio: auto;
+    border-radius: 0;
+    overflow: visible;
+    box-shadow: none;
+    transform: translate3d(0, var(--py, 0px), 0);
+  }
+
+  .slide-img { object-position: 65% center; }
+
+  .slide-content {
+    height: 100%;
+    max-width: 1140px;
+    margin-inline: auto;
+    padding: 0 16px 104px;
+    justify-content: flex-end;
+  }
+
+  .slide-content h1 {
+    color: #fff;
+    max-width: 17ch;
+    margin-bottom: 14px;
+    font-size: clamp(1.9rem, 6vw, 3.6rem);
+  }
+
+  .slide .kicker { color: var(--bege); }
+  .slide .lead { color: #F2EDE7; margin-bottom: 24px; }
+
+  .slide .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .slide .cta-row .btn {
+    width: auto;
+    min-height: 48px;
+    padding: 0 22px;
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .slide .btn-ghost {
+    background: transparent;
+    border-color: #fff;
+    color: #fff;
+  }
+  .slide .btn-ghost:hover:not(:disabled) {
+    background: #fff;
+    color: var(--carvao);
+  }
+
+  .hero-controls {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 24px;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0;
+    justify-content: flex-start;
+    gap: 14px;
+  }
+
+  .arrow {
+    border-color: rgba(255, 255, 255, 0.7);
+    background: rgba(32, 33, 36, 0.4);
+    color: #fff;
+  }
+  .arrow:hover {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+  }
+
+  .dot { background: rgba(255, 255, 255, 0.45); }
+  .dot.is-active { background: #fff; }
+
+  .hero-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    height: 4px;
+    border-radius: 0;
+    background: rgba(255, 255, 255, 0.15);
+    overflow: visible;
+  }
+  .hero-progress span { background: var(--red); }
+
+  .hero-rolar { display: block; }
+}
+
+@media (min-width: 960px) {
+  .slide-content { padding-bottom: 120px; }
+}
