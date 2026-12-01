@@ -606,9 +606,14 @@ h3 { font-size: 1.2rem; }
   background: var(--bege);
 }
 .card-media img {
+  position: absolute;
+  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
+  max-width: 100%;
   object-fit: cover;
+  object-position: center;
   transition: transform 0.7s var(--ease-out);
 }
 .card:hover .card-media img { transform: scale(1.06); }
@@ -1793,6 +1798,14 @@ input[type="range"] {
   background: #E9DED2;
   box-shadow: 0 24px 40px rgba(181, 31, 43, 0.18);
   transform: none;
+}
+/* Véu suave sobre a foto no celular: disfarça pixels de fotos pequenas */
+.slide-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(32, 33, 36, 0.45) 0%, rgba(32, 33, 36, 0.12) 55%, rgba(32, 33, 36, 0) 100%);
 }
 
 /* Celular: a foto preenche o cartão sem zoom nem animação.
