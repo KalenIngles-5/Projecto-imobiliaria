@@ -1794,7 +1794,21 @@ input[type="range"] {
   transform: none;
 }
 
-.slide-img { object-position: 60% 35%; }
+/* Celular: a foto preenche o cartão sem zoom nem animação.
+   O topo fica visível para não cortar a cabeça das pessoas. */
+.slide-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 15%;
+  transform: none;
+}
+.slide.is-active .slide-img {
+  animation: none;
+  transform: none;
+}
 
 .hero-controls {
   position: relative;
@@ -1873,7 +1887,14 @@ input[type="range"] {
     transform: translate3d(0, var(--py, 0px), 0);
   }
 
-  .slide-img { object-position: 65% center; }
+  .slide-img {
+    position: static;
+    object-position: 65% center;
+    transform: scale(1.12);
+  }
+  .slide.is-active .slide-img {
+    animation: zoomLento 9s ease-out forwards;
+  }
 
   .slide-content {
     height: 100%;
