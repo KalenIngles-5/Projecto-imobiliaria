@@ -1787,9 +1787,10 @@ input[type="range"] {
   inset: auto;
   order: 1;
   margin: 0 16px;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 3;
   border-radius: 28px;
   overflow: hidden;
+  background: #E9DED2;
   box-shadow: 0 24px 40px rgba(181, 31, 43, 0.18);
   transform: none;
 }
@@ -1801,8 +1802,8 @@ input[type="range"] {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 50% 15%;
+  object-fit: contain;
+  object-position: center;
   transform: none;
 }
 .slide.is-active .slide-img {
